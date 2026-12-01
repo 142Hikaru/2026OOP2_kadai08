@@ -44,39 +44,52 @@ def janken_play():
         cpu = loses_to[hand]
         
     is_win = False
+    result = "foul"
 
     # じゃんけん処理
     if hand == cpu:
         result_message = "あいこ"
+        result = "draw"
     else:
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
                 is_win = True
+                result = "win"
             else:
                 result_message = "{}の負け".format(name)
+                result = "lose"
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
                 is_win = True
+                result = "win"
             else:
                 result_message = "{}の負け".format(name)
+                result = "lose"
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
                 is_win = True
+                result = "win"
             else:
                 result_message = "{}の負け".format(name)
+                result = "lose"
         else:
             result_message = "後出しはダメです。"
+            result = "foul"
 
     # 渡したいデータを先に定義しておいてもいいし、テンプレートを先に作っておいても良い
     return render_template('janken_play.html',
                            result_message=result_message,
                            is_win=is_win,
+                           result=result,
                            name=name,
                            hand=hand,
                            cpu=cpu)
+
+
+
 
 # 4. 占いアプリの入力フォーム
 @app.route('/uranai')
