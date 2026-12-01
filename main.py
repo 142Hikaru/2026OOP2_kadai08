@@ -1,5 +1,6 @@
 from flask import Flask, request, render_template
 import random # ランダムデータ作成のためのライブラリ
+from datetime import datetime # 日付の扱いのためのライブラリ
 
 app = Flask(__name__)
 
