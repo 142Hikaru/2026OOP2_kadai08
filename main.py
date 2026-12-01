@@ -42,6 +42,8 @@ def janken_play():
         loses_to = {"rock": "scissor", "scissor": "paper", "paper": "rock"}
         cpu = loses_to[hand]
         
+    is_win = False
+
     # じゃんけん処理
     if hand == cpu:
         result_message = "あいこ"
@@ -49,16 +51,19 @@ def janken_play():
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         else:
@@ -67,6 +72,7 @@ def janken_play():
     # 渡したいデータを先に定義しておいてもいいし、テンプレートを先に作っておいても良い
     return render_template('janken_play.html',
                            result_message=result_message,
+                           is_win=is_win,
                            name=name,
                            hand=hand,
                            cpu=cpu)
