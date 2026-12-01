@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>占いアプリ - 結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+  <main class="card {% if is_error %}error{% else %}rank-{{ rank }}{% endif %}">
+    <h1>占い結果</h1>
+    {% if not is_error %}
+    <p class="who">{{ name }} さん（{{ birthday }}生まれ）</p>
+    {% endif %}
+    <p class="stars">{{ "★" * rank }}{{ "☆" * (5 - rank) }}</p>
+    <p class="rank">運勢 {{ rank }} / 5</p>
+    <p class="message">{{ message }}</p>
+    <a class="back" href="/uranai">もう一度占う</a>
+  </main>
+</body>
+</html>
